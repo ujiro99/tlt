@@ -63,7 +63,7 @@ export const Storage = {
           reject(chrome.runtime.lastError)
         } else {
           const val = result[key] ?? DEFAULTS[key]
-          Log.v(val)
+          if (![STORAGE_KEY.ACCESS_TOKEN, STORAGE_KEY.REFRESH_TOKEN, STORAGE_KEY.OAUTH_STATE].some((secretKey) => secretKey === key)) Log.v(val)
           resolve(val)
         }
       })

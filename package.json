@@ -3,7 +3,7 @@
   "version": "0.8.2",
   "description": "This is a chrome extension, enables to manage todo and time.",
   "scripts": {
-    "build": "cross-env NODE_ENV=production webpack --config webpack.prod.js",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && cross-env NODE_ENV=production webpack --config webpack.prod.js && node scripts/check-build-secrets.js",
     "dev": "webpack --config webpack.dev.js",
     "lint": "eslint --ext .jsx,.js,.tsx,.ts src/; stylelint src/**/*.css",
     "format": "prettier --write src/**/*",

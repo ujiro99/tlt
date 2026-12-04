@@ -3,7 +3,7 @@ import { differenceInMinutes } from 'date-fns'
 import { Time } from '@/models/time'
 import { fetchWrapper, FetchMethod } from './util'
 import Log from '@/services/log'
-import { TASK_DEFAULT, API_KEY } from '@/const'
+import { TASK_DEFAULT } from '@/const'
 
 export type Calendar = {
   id: string
@@ -134,10 +134,6 @@ async function insertEvent(
   const calendarId = calendar.id
   const url = `https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events`
 
-  let p = new URLSearchParams()
-  p.append('key', API_KEY)
-  Log.v(p.toString())
-
   let option = {
     method: FetchMethod.POST,
     body: {
@@ -155,7 +151,7 @@ async function insertEvent(
 
   let data
   try {
-    data = await fetchWrapper(url + '?' + p.toString(), option)
+    data = await fetchWrapper(url, option)
     if (!data) throw Error()
   } catch (err) {
     if (err && err.message === '403') {
@@ -184,13 +180,9 @@ export type CalendarColor = {
 async function fetchColors(): Promise<CalendarColor[]> {
   const url = 'https://www.googleapis.com/calendar/v3/colors'
 
-  let p = new URLSearchParams()
-  p.append('key', API_KEY)
-  Log.v(p.toString())
-
   let data
   try {
-    data = await fetchWrapper(url + '?' + p.toString())
+    data = await fetchWrapper(url)
     if (!data) throw Error()
   } catch (err) {
     if (err && err.message === '403') {

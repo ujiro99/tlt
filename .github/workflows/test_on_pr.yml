@@ -22,6 +22,12 @@ jobs:
       - name: Install dependencies
         run: npm install --force
 
+      - name: Production build and credential check
+        run: npm run build
+        env:
+          CLIENT_SECLET: TLT_PRIVATE_BUILD_CANARY
+          CLIENT_SECRET: TLT_PRIVATE_BUILD_CANARY
+
       - name: Unit Test with coverage
         uses: mattallty/jest-github-action@v1
         env:
