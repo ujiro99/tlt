@@ -61,11 +61,6 @@ const onMessageFuncs: OnMessageFuncs = {
     return true
   },
 
-  code() {
-    // nothting to do, here.
-    return true
-  },
-
   /**
    * Start tracking, Update badge text every minute during tracking.
    *

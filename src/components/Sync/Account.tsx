@@ -18,7 +18,7 @@ export function Account(): JSX.Element {
   const isLoggedIn = useOauthState()
 
   const login = () => {
-    OAuth.ensureToken()
+    void OAuth.login()
     analytics.track('click login')
   }
 
@@ -36,7 +36,11 @@ export function Account(): JSX.Element {
     </div>
   ) : (
     <div className="account mod--login">
-      <Login startLogin={login} />
+      {chrome.identity?.getAuthToken ? (
+        <Login startLogin={login} />
+      ) : (
+        <p>Google Calendar integration requires Google Chrome.</p>
+      )}
     </div>
   )
 }

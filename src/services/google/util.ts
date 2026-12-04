@@ -1,6 +1,5 @@
 import { OAuth } from './oauth'
 import { CalendarEvent } from './calendar'
-import { Storage, STORAGE_KEY } from '@/services/storage'
 import { Task } from '@/models/task'
 import { Node, NODE_TYPE } from '@/models/node'
 import { TASK_DEFAULT } from '@/const'
@@ -54,6 +53,7 @@ export async function fetchWrapper(
   }
 
   const token = await OAuth.getToken()
+  if (!token) throw Error('Google authentication required')
   let res
 
   if (option == null || option.method === 'GET') {
@@ -66,19 +66,16 @@ export async function fetchWrapper(
     return await res.json()
   } else if (res.status === 401) {
     // 401 Unauthorized
-    const ret = await OAuth.updateToken()
-    if (ret) {
-      await Storage.set(STORAGE_KEY.LOGIN_STATE, true)
-      retryCount++
-      return fetchWrapper(url, option, retryCount)
+    if (retryCount < RetryMax && (await OAuth.updateToken(token))) {
+      return fetchWrapper(url, option, retryCount + 1)
     }
+    throw Error('Google authentication required')
   } else if (res.status === 403) {
     // 403 Forbidden
     // Requires reauthorization
     throw Error('403')
   } else {
-    let text = await res.text()
-    throw Error(`${res.status} ${res.statusText}\n${text}`)
+    throw Error(`${res.status} ${res.statusText}`)
   }
 }
 
